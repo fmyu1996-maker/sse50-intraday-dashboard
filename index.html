@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SSE50 日内预测 vs 实盘 · 全周期双轴叠加</title>
+<style>
+:root { --bg:#0f1117; --text:#e1e4ea; --muted:#8890a8; --gold:#ffb74d; --brown:#cd853f; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font:14px/1.6 -apple-system,BlinkMacSystemFont,sans-serif; }
+header { padding:20px 28px 14px; border-bottom:1px solid #2a2e3d; position:sticky; top:0; background:var(--bg); z-index:100; }
+h1 { font-size:20px; }
+.legend { display:flex; gap:20px; margin-top:6px; font-size:12px; color:var(--muted); flex-wrap:wrap; }
+.legend-item { display:flex; align-items:center; gap:6px; }
+.legend-dot { width:10px; height:10px; border-radius:3px; }
+.nav { display:flex; gap:6px; margin:10px 0 0; flex-wrap:wrap; }
+.nav a { color:var(--muted); text-decoration:none; font-size:11px; padding:3px 8px; border:1px solid #2a2e3d; border-radius:4px; }
+.nav a:hover { color:var(--text); border-color:var(--muted); }
+.nav a.exact { border-color:var(--gold); color:var(--gold); }
+.nav a.est { border-color:var(--brown); color:var(--brown); }
+main { padding:24px; max-width:1700px; margin:0 auto; }
+.day { margin-bottom:36px; background:#1a1d27; border-radius:12px; padding:16px; border:1px solid #2a2e3d; }
+.day.exact { border-color:#ff9800; box-shadow:0 0 20px rgba(255,152,0,0.06); }
+.day.est { border-color:#cd853f; }
+.day img { width:100%; border-radius:8px; }
+.day-info { margin-bottom:4px; display:flex; align-items:center; gap:12px; }
+.day-date { font-size:15px; font-weight:700; }
+.day-meta { color:var(--muted); font-size:12px; margin-bottom:8px; }
+.tag { font-size:11px; padding:2px 8px; border-radius:4px; }
+.tag.exact { background:rgba(255,152,0,0.15); color:var(--gold); border:1px solid rgba(255,152,0,0.3); }
+.tag.est { background:rgba(205,133,63,0.15); color:var(--brown); border:1px solid rgba(205,133,63,0.3); }
+</style>
+</head>
+<body>
+<header>
+  <h1>SSE50 日内预测 vs 实盘K线 · 全周期双轴叠加对比</h1>
+  <div class="legend">
+    <div class="legend-item"><span class="legend-dot" style="background:var(--gold)"></span> 精确μ (5.13起)</div>
+    <div class="legend-item"><span class="legend-dot" style="background:var(--brown)"></span> 推定μ (文字→趋势)</div>
+    <span style="color:var(--muted)">| 蜡烛=实盘价格(左轴) | μ线=预测趋势(右轴,100=零轴)</span>
+  </div>
+  <div class="nav">
+<a href="#2026-04-21" class="est">04-21</a><a href="#2026-04-22" class="">04-22</a><a href="#2026-04-23" class="est">04-23</a><a href="#2026-04-24" class="est">04-24</a><a href="#2026-04-27" class="est">04-27</a><a href="#2026-04-28" class="est">04-28</a><a href="#2026-04-29" class="est">04-29</a><a href="#2026-04-30" class="">04-30</a><a href="#2026-05-06" class="est">05-06</a><a href="#2026-05-07" class="est">05-07</a><a href="#2026-05-08" class="">05-08</a><a href="#2026-05-11" class="est">05-11</a><a href="#2026-05-12" class="est">05-12</a><a href="#2026-05-13" class="exact">05-13</a><a href="#2026-05-14" class="exact">05-14</a><a href="#2026-05-15" class="exact">05-15</a><a href="#2026-05-18" class="est">05-18</a><a href="#2026-05-19" class="exact">05-19</a></div></header><main>
+<div class="day est" id="2026-04-21">
+  <div class="day-info">
+    <span class="day-date">2026-04-21 | 乙丑日</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.02%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">先抑后扬，尾盘回吐</div>
+  <img src="charts/2026-04-21_comparison.png" alt="2026-04-21" loading="lazy">
+</div>
+<div class="day " id="2026-04-22">
+  <div class="day-info">
+    <span class="day-date">2026-04-22</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.09%</span>
+    <span class="tag ">纯K线</span>
+  </div>
+  <div class="day-meta">(无预测记录)</div>
+  <img src="charts/2026-04-22_comparison.png" alt="2026-04-22" loading="lazy">
+</div>
+<div class="day est" id="2026-04-23">
+  <div class="day-info">
+    <span class="day-date">2026-04-23 | 丁卯日</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -0.35%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">高开低走</div>
+  <img src="charts/2026-04-23_comparison.png" alt="2026-04-23" loading="lazy">
+</div>
+<div class="day est" id="2026-04-24">
+  <div class="day-info">
+    <span class="day-date">2026-04-24 | 戊辰日</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.65%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">低开反弹→跌→假反弹→再闷</div>
+  <img src="charts/2026-04-24_comparison.png" alt="2026-04-24" loading="lazy">
+</div>
+<div class="day est" id="2026-04-27">
+  <div class="day-info">
+    <span class="day-date">2026-04-27 | 辛未日</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -0.17%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">低开高走，十点开始拉升，下午一点开砸</div>
+  <img src="charts/2026-04-27_comparison.png" alt="2026-04-27" loading="lazy">
+</div>
+<div class="day est" id="2026-04-28">
+  <div class="day-info">
+    <span class="day-date">2026-04-28 | 壬申日</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.42%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">10点深V探底后拉升，14点巅峰，近期最高</div>
+  <img src="charts/2026-04-28_comparison.png" alt="2026-04-28" loading="lazy">
+</div>
+<div class="day est" id="2026-04-29">
+  <div class="day-info">
+    <span class="day-date">2026-04-29</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +1.01%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">低开上行反弹，1点最高，尾盘剧烈下杀</div>
+  <img src="charts/2026-04-29_comparison.png" alt="2026-04-29" loading="lazy">
+</div>
+<div class="day " id="2026-04-30">
+  <div class="day-info">
+    <span class="day-date">2026-04-30</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.45%</span>
+    <span class="tag ">纯K线</span>
+  </div>
+  <div class="day-meta">(无预测记录)</div>
+  <img src="charts/2026-04-30_comparison.png" alt="2026-04-30" loading="lazy">
+</div>
+<div class="day est" id="2026-05-06">
+  <div class="day-info">
+    <span class="day-date">2026-05-06 | 庚辰日</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.54%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">高开回调到11点半，1点剧烈反弹，2-3点高位震荡</div>
+  <img src="charts/2026-05-06_comparison.png" alt="2026-05-06" loading="lazy">
+</div>
+<div class="day est" id="2026-05-07">
+  <div class="day-info">
+    <span class="day-date">2026-05-07 | 壬午日</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -0.19%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">L形+缓慢爬升+加速+高位钝化，先崩后复、中段最佳</div>
+  <img src="charts/2026-05-07_comparison.png" alt="2026-05-07" loading="lazy">
+</div>
+<div class="day " id="2026-05-08">
+  <div class="day-info">
+    <span class="day-date">2026-05-08</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -0.36%</span>
+    <span class="tag ">纯K线</span>
+  </div>
+  <div class="day-meta">(无预测记录)</div>
+  <img src="charts/2026-05-08_comparison.png" alt="2026-05-08" loading="lazy">
+</div>
+<div class="day est" id="2026-05-11">
+  <div class="day-info">
+    <span class="day-date">2026-05-11 | 乙酉日</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.66%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">明天大跌，到11点开始反弹，从1点跌到结束</div>
+  <img src="charts/2026-05-11_comparison.png" alt="2026-05-11" loading="lazy">
+</div>
+<div class="day est" id="2026-05-12">
+  <div class="day-info">
+    <span class="day-date">2026-05-12 | 丙戌日</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -0.05%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">戊子低点上修，壬午下调，振幅减少</div>
+  <img src="charts/2026-05-12_comparison.png" alt="2026-05-12" loading="lazy">
+</div>
+<div class="day exact" id="2026-05-13">
+  <div class="day-info">
+    <span class="day-date">2026-05-13 | 丁亥日</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.60%</span>
+    <span class="tag exact">精确μ</span>
+  </div>
+  <div class="day-meta">高但不冲顶→阴跌→低点→事件有但不爆→日内峰</div>
+  <img src="charts/2026-05-13_comparison.png" alt="2026-05-13" loading="lazy">
+</div>
+<div class="day exact" id="2026-05-14">
+  <div class="day-info">
+    <span class="day-date">2026-05-14 | 戊子日</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -1.97%</span>
+    <span class="tag exact">精确μ</span>
+  </div>
+  <div class="day-meta">高位不纯→药中带病→低而不崩→修复→日内峰</div>
+  <img src="charts/2026-05-14_comparison.png" alt="2026-05-14" loading="lazy">
+</div>
+<div class="day exact" id="2026-05-15">
+  <div class="day-info">
+    <span class="day-date">2026-05-15 | 己丑日</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -1.16%</span>
+    <span class="tag exact">精确μ</span>
+  </div>
+  <div class="day-meta">两种思路，思路一上午可用下午打开，思路二上午破势下午下坠</div>
+  <img src="charts/2026-05-15_comparison.png" alt="2026-05-15" loading="lazy">
+</div>
+<div class="day est" id="2026-05-18">
+  <div class="day-info">
+    <span class="day-date">2026-05-18 | 壬辰日</span>
+    <span style="font-weight:700;font-size:16px;color:#ef5350">日收益 -0.42%</span>
+    <span class="tag est">推定μ</span>
+  </div>
+  <div class="day-meta">比肩入库→有升不锐→边补边耗→压力药同柱→全段高点→保高波动最大</div>
+  <img src="charts/2026-05-18_comparison.png" alt="2026-05-18" loading="lazy">
+</div>
+<div class="day exact" id="2026-05-19">
+  <div class="day-info">
+    <span class="day-date">2026-05-19</span>
+    <span style="font-weight:700;font-size:16px;color:#26a69a">日收益 +0.52%</span>
+    <span class="tag exact">精确μ</span>
+  </div>
+  <div class="day-meta">高开→10点回落→11点小幅回升→11:30继续回升→1点大幅拉升→2点回落→3点中性收盘</div>
+  <img src="charts/2026-05-19_comparison.png" alt="2026-05-19" loading="lazy">
+</div></main></body></html>
